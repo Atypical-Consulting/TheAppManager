@@ -15,6 +15,7 @@
 ## Table of Contents
 
 - [Why modules?](#why-modules)
+- [Features](#features)
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [`IAppModule` vs `IWebModule`](#iappmodule-vs-iwebmodule)
@@ -39,6 +40,20 @@ plain data, so the same composition runs in production and in tests, and a test 
 There is no new host and no container wrapper: `AddModules`, `UseModules` and `MapModules` are extension
 methods on the ASP.NET Core and Generic Host builders. Everything you know about `Program.cs` still applies.
 
+## Features
+
+- **Modules on the builder you already have**: `AddModules`, `UseModules` and `MapModules` extend the
+  ASP.NET Core and Generic Host builders. There is no new host and no container wrapper.
+- **One explicit, ordered composition**: services, middleware and endpoints each run in registration
+  order. The resolved plan is logged at startup and exposed as `ModulePlan`.
+- **Conditional and swappable modules**: `AddIf` reads the environment or configuration, and
+  `Replace<TOld, TNew>()` keeps a module's position and its predicate.
+- **Fails loudly**: duplicate module types, a second `AddModules` call and an empty scanned assembly all throw.
+- **Web, worker and console hosts**, Aspire service defaults, and `MapModules` on any route group.
+- **Trimming and Native AOT compatible**, except for the opt-in assembly scanning.
+- **Test helpers** in `TheAppManager.Testing`: `AppModuleTestHost` runs module slices on a TestServer, and
+  `WithModules` edits the composition of an app under `WebApplicationFactory`.
+
 ## Installation
 
 ```bash
@@ -47,7 +62,7 @@ dotnet add package TheAppManager.Testing   # in test projects
 ```
 
 Every type lives in the `TheAppManager` namespace (`TheAppManager.Testing` for the test helpers). The
-core library targets .NET 10 and is trimming and Native AOT compatible, except for assembly scanning.
+core library targets .NET 10 and .NET 11 and is trimming and Native AOT compatible, except for assembly scanning.
 
 ## Quick start
 
