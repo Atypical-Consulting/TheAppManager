@@ -395,7 +395,7 @@ tests/                        → unit, integration, AOT smoke and documentation
 
 ## Tech Stack
 
-- **C#** / .NET 10
+- **C#** / .NET 11 (the packages target .NET 10 and .NET 11)
 - ASP.NET Core and the .NET Generic Host
 - Microsoft.AspNetCore.TestHost and Microsoft.AspNetCore.Mvc.Testing (`TheAppManager.Testing` only)
 - Swashbuckle.AspNetCore, Spectre.Console and Aspire (samples)
