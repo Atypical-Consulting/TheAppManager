@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.1.0](https://github.com/Atypical-Consulting/TheAppManager/compare/v3.0.0...v3.1.0) (2026-12-19)
+
+
+### Features
+
+* target .NET 11 and conform to portfolio ADRs ([#97](https://github.com/Atypical-Consulting/TheAppManager/issues/97)) ([1defb5e](https://github.com/Atypical-Consulting/TheAppManager/commit/1defb5ea352bfca4a266dc643d8ab269b8743720))
+* target .NET 11 and conform to portfolio ADRs 0001, 0020, 0022, 0028, 0038 ([1defb5e](https://github.com/Atypical-Consulting/TheAppManager/commit/1defb5ea352bfca4a266dc643d8ab269b8743720))
+
 ## [3.0.0](https://github.com/Atypical-Consulting/TheAppManager/compare/v2.2.0...v3.0.0) (2026-10-18)
 
 
